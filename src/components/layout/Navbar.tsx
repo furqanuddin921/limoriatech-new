@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowRight, ShieldCheck, ChevronDown, Cpu, Calculator, Globe } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronDown, Cpu, Calculator, Globe } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import { useLanguage } from "@/context/LanguageContext";
@@ -62,9 +63,14 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-20">
             {/* Brand Logo */}
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-blue-500/25 group-hover:scale-105 transition-transform">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
+              <Image
+                src="/assets/limoria-icon.png"
+                alt="Limoria Tech"
+                width={40}
+                height={40}
+                className="w-10 h-10 rounded-xl object-contain group-hover:scale-105 transition-transform"
+                priority
+              />
               <div className="flex flex-col">
                 <span className="text-xl font-black text-slate-900 tracking-tight leading-none group-hover:text-blue-600 transition-colors">
                   Limoria <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Tech</span>

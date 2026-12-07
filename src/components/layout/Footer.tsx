@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, ShieldCheck, ArrowUpRight, ExternalLink, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { Mail, Phone, MapPin, ArrowUpRight, ExternalLink, MessageCircle } from "lucide-react";
 import Container from "@/components/ui/Container";
 import { getSiteConfig, getNavigation } from "@/lib/data/site";
 
@@ -19,13 +20,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-slate-800/80">
           {/* Column 1: Brand Info (col-span-4) */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-blue-500/30">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <span className="text-xl font-black text-white tracking-tight">
-                Limoria <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Tech</span>
-              </span>
+            <Link href="/" className="inline-flex items-center">
+              <Image
+                src="/assets/limoriatech-logo.png"
+                alt="Limoria Tech - Connect Your Future"
+                width={220}
+                height={62}
+                className="h-12 w-auto object-contain"
+              />
             </Link>
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
               {siteConfig.legalName} — {siteConfig.tagline}. Solusi teknologi informasi komprehensif dan layanan pelaporan keuangan digital terintegrasi untuk pertumbuhan bisnis Anda.

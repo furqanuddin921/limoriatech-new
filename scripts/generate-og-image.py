@@ -45,12 +45,12 @@ def create_og_image():
     icon_path = "public/icon-512.png"
     if os.path.exists(icon_path):
         icon_img = Image.open(icon_path).convert("RGBA")
-        icon_img = icon_img.resize((64, 64), Image.Resampling.LANCZOS)
+        icon_img = icon_img.resize((68, 68), Image.Resampling.LANCZOS)
         # Create rounded mask for icon
-        mask = Image.new("L", (64, 64), 0)
+        mask = Image.new("L", (68, 68), 0)
         mask_draw = ImageDraw.Draw(mask)
-        mask_draw.rounded_rectangle([0, 0, 64, 64], radius=16, fill=255)
-        base.paste(icon_img, (72, 70), mask)
+        mask_draw.rounded_rectangle([0, 0, 68, 68], radius=16, fill=255)
+        base.paste(icon_img, (72, 68), mask)
     
     # Brand Name next to icon
     draw.text((150, 70), "Limoria ", font=font_brand, fill=(255, 255, 255))
